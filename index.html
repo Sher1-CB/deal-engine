@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The CB Command Center v10.3.59</title>
+    <title>The CB Command Center v10.3.60</title>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -115,7 +115,7 @@
             <p>Polymorphic Engine & Shift Manager</p>
         </div>
     </div>
-    <span class="version-tag" style="cursor:pointer;" onclick="checkServerForUpdates(true)" title="Click to check for updates">v10.3.59 🔄</span>
+    <span class="version-tag" style="cursor:pointer;" onclick="checkServerForUpdates(true)" title="Click to check for updates">v10.3.60 🔄</span>
 </div>
 
 <div class="main-grid">
@@ -953,6 +953,7 @@
             .replace(/\b(truly|so|really|absolutely)\s+essential\b/gi, '$1 fantastic')
             .replace(/\bessentials\b/gi, 'supplies')
             .replace(/\bessential\b/gi, 'a staple')
+            .replace(/\bsubscribe\s*(?:&|and)\s*save\b|\bS\s*&\s*S\b/gi, 'auto-delivery')
             .replace(/\s*#ad\b/gi, '')
             // Invisible Unicode Tracking Character Vacuum
             .replace(/[\u200B-\u200D\u2060\uFEFF]/g, '')
@@ -1272,7 +1273,7 @@ MANDATORY SPECS, CAPACITY & SERVING SIZES (ABSOLUTE): If raw text contains extra
 FLUID SPEC POSITIONING (SHATTER THE MIDDLE TRAP): You are strictly forbidden from always trapping specs or colors in the dead-center middle! Rotate spec positions across variations: sometimes weave it into the price sentence, sometimes open with it, sometimes put it at the very end, and sometimes in the middle!
 ACCOUNT ELIGIBILITY MANDATE (CONDITIONAL ONLY): If raw text or b5_verification mentions account targeting (e.g. 'May work on SELECT accounts', 'select accounts'), you MUST state this clearly in EVERY post variation and the Daily Thread (rotate naturally: 'May work on select accounts.', 'Available for select accounts.', or 'Works on select accounts.').
 PER-ITEM MATH MANDATE (CONDITIONAL ONLY): If raw text explicitly states per-item math (e.g. 'Each will just be $27.59!' or '$16.88 per jug'), you MUST include that exact per-item amount in EVERY post variation and the Daily Thread (e.g. 'Works out to $27.59 each.', 'Comes out to $27.59 per unit.', or 'Making each one $27.59.'). Never invent per-item math if it is not stated in raw text!
-ROUTINE DELIVERY MANDATE (CONDITIONAL ONLY): If and ONLY IF b8 is 'YES', weave an auto-delivery mention into copy. AUTO-DELIVERY PHRASING ENTROPY (ABSOLUTE): You are strictly forbidden from using the word 'rates' and strictly forbidden from repeating the same auto-delivery sentence across variations! Rotate naturally: 'Drops even lower with auto-delivery.', 'Even less when scheduled for recurring deliveries.', 'Adjusts down even further with recurring shipments.', or 'Drops lower when choosing recurring shipments.'. ABSOLUTE NEGATIVE PROHIBITION: If b8 is 'NONE', you are STRICTLY FORBIDDEN from mentioning auto-delivery, routine deliveries, or recurring shipments!
+ROUTINE DELIVERY MANDATE (CONDITIONAL ONLY): If and ONLY IF b8 is 'YES', weave an auto-delivery mention into copy. NEVER write literal 'Subscribe & Save' or 'S&S'—always translate it to 'auto-delivery', 'recurring deliveries', or 'recurring shipments'! AUTO-DELIVERY PHRASING ENTROPY (ABSOLUTE): You are strictly forbidden from using the word 'rates' and strictly forbidden from repeating the same auto-delivery sentence across variations! Rotate naturally: 'Drops even lower with auto-delivery.', 'Even less when scheduled for recurring deliveries.', 'Adjusts down even further with recurring shipments.', or 'Drops lower when choosing recurring shipments.'. ABSOLUTE NEGATIVE PROHIBITION: If b8 is 'NONE', you are STRICTLY FORBIDDEN from mentioning auto-delivery, routine deliveries, or recurring shipments!
 CONVERSATIONAL SIGN-OFF (ABSOLUTE): Conclude naturally with prospective excitement about how wonderful this will be to use once delivered. ZERO-TEMPLATE LAW (ABSOLUTE): You are strictly forbidden from reusing memorized sign-off examples! Tailor closing reaction 100% to the REAL-WORLD PRODUCT CATEGORY:
 • BATH, BODY & HAIRCARE: Talk strictly about warm showers, soft hair, or stocked bathroom cabinets. NEVER say shampoo looks cute on a vanity or is for road trips!
 • COSMETICS, LASHES, NAILS & MAKEUP: Talk strictly about achieving a salon or pro look at home without salon appointment prices, full fluttery lashes, flawless daily wear, weekend styling, or cutting down morning prep time! NEVER say false lashes or makeup are for relaxing baths, sleeping, or quiet meditation!
@@ -1456,7 +1457,7 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
             const fallbackEmojis = ["✨","🔥","📦","👇","🌿","☕","🧴","🛁","🌸","💧","🫧","🧺"];
             const finalEmojis = cleanEmojis.length >= 3 ? cleanEmojis : fallbackEmojis;
 
-            currentRawOutput += `=== PHASE 0: TARGET LOCK ===\n[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.59 | ${varietyAuditTag}]\n${rawText}\n\n`;
+            currentRawOutput += `=== PHASE 0: TARGET LOCK ===\n[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.60 | ${varietyAuditTag}]\n${rawText}\n\n`;
 
             const extractedURL = extractURL(rawText);
 
@@ -1742,7 +1743,7 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
             document.getElementById('out-dt').setAttribute('data-raw', finalDt);
             currentRawOutput += `=== DAILY THREAD COMMENT ===\n${finalDt}\n\n`;
 
-            let phase0Text = `[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.59 | ${varietyAuditTag}]\n${rawText}`;
+            let phase0Text = `[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.60 | ${varietyAuditTag}]\n${rawText}`;
             if (customLine) phase0Text += `\n[Custom Injection: ${customLine}]`;
             document.getElementById('out-phase0').innerText = phase0Text;
 
