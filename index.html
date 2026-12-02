@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The CB Command Center v10.3.53</title>
+    <title>The CB Command Center v10.3.54</title>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -115,14 +115,14 @@
             <p>Polymorphic Engine & Shift Manager</p>
         </div>
     </div>
-    <span class="version-tag" style="cursor:pointer;" onclick="checkServerForUpdates(true)" title="Click to check for updates">v10.3.53 🔄</span>
+    <span class="version-tag" style="cursor:pointer;" onclick="checkServerForUpdates(true)" title="Click to check for updates">v10.3.54 🔄</span>
 </div>
 
 <div class="main-grid">
     <div class="left-col">
         <div class="api-ring">
             <div class="api-ring-header">
-                <span>🔑 Google API Key Ring (Auto-Failover)</span>
+                <span>🔑 Google API Key Ring (Auto-Failover — Use 3 Separate Cloud Projects)</span>
                 <a href="https://aistudio.google.com/u/1/api-keys" target="_blank" style="color: var(--primary); text-decoration: none;">Get Keys</a>
             </div>
             <div class="api-inputs">
@@ -535,6 +535,13 @@
         newText = sanitizeDealCopy(newText);
         el.innerText = newText;
         el.setAttribute('data-raw', newText);
+
+        if (currentRawOutput) {
+            const sectionRegex = new RegExp(`(=== POST VARIATION ${varNum} ===\\n)[\\s\\S]*?(?=\\n=== (?:POST VARIATION|COMMENT|DAILY THREAD))`);
+            if (sectionRegex.test(currentRawOutput)) {
+                currentRawOutput = currentRawOutput.replace(sectionRegex, (m, header) => header + newText + '\n');
+            }
+        }
     }
 
     async function checkServerForUpdates(manualClick = false) {
@@ -673,15 +680,16 @@
                 select.appendChild(opt);
             });
             
-            const stableLite = textModels.filter(m => m.name.includes("lite") && !m.name.includes("preview"));
+            const numberedLite = textModels.filter(m => m.name.includes("lite") && !m.name.includes("latest") && !m.name.includes("preview"));
+            const latestLiteModel = textModels.find(m => m.name.includes("lite") && m.name.includes("latest"));
             const numberedFlash = textModels.filter(m => m.name.includes("flash") && !m.name.includes("lite") && !m.name.includes("latest") && !m.name.includes("preview"));
 
-            const secondLite = (stableLite.length >= 2) ? stableLite[1].name.replace('models/', '') : (stableLite[0] ? stableLite[0].name.replace('models/', '') : 'gemini-flash-lite-latest');
-            const thirdLite = (stableLite.length >= 3) ? stableLite[2].name.replace('models/', '') : (stableLite[0] ? stableLite[0].name.replace('models/', '') : 'gemini-flash-lite-latest');
-            const latestLite = (stableLite.length > 0) ? stableLite[0].name.replace('models/', '') : 'gemini-flash-lite-latest';
-            const secondFlash = (numberedFlash.length >= 2) ? numberedFlash[1].name.replace('models/', '') : (numberedFlash[0] ? numberedFlash[0].name.replace('models/', '') : 'gemini-flash-latest');
+            const primaryLite = numberedLite[0] ? numberedLite[0].name.replace('models/', '') : (latestLiteModel ? latestLiteModel.name.replace('models/', '') : 'gemini-3.5-flash-lite');
+            const backupLite = numberedLite[1] ? numberedLite[1].name.replace('models/', '') : primaryLite;
+            const latestLite = latestLiteModel ? latestLiteModel.name.replace('models/', '') : 'gemini-flash-lite-latest';
+            const primaryFlash = numberedFlash[0] ? numberedFlash[0].name.replace('models/', '') : 'gemini-flash-latest';
 
-            window.modelWaterfall = [secondLite, thirdLite, latestLite, secondFlash];
+            window.modelWaterfall = [...new Set([primaryLite, backupLite, latestLite, primaryFlash])];
 
             if (select.querySelector(`option[value="${window.modelWaterfall[0]}"]`)) {
                 select.value = window.modelWaterfall[0];
@@ -803,7 +811,8 @@
             // 6. Scrutinize financial & particulate commercial tokens
             .replace(/\b(shopping|purchasing|ordering)\b/gi, 'getting')
             .replace(/\bpriced\s+at\b/gi, 'sitting at')
-            .replace(/\b(prices?|pricing|priced|costs?|costing|spending|payments?|fees?|charges?)\b/gi, 'drops')
+            .replace(/\b(extra|hidden|additional|shipping|delivery|service|handling|monthly)\s+charges?\b/gi, '$1 totals')
+            .replace(/\b(prices?|pricing|priced|costs?|costing|spending|payments?|fees?)\b/gi, 'drops')
             .replace(/\b(usd|cents)\b/gi, '')
             // 7. Purge commercial order tokens while preserving 'in order to'
             .replace(/\b(to\s+your\s+|per\s+|each\s+)orders?\b/gi, '$1delivery')
@@ -1085,6 +1094,7 @@
                 } catch (err) {
                     if (timer) clearTimeout(timer);
                     if (err.name === 'AbortError') {
+                        if (isGenerationCancelled) throw new Error("GENERATION_CANCELLED");
                         throw new Error("TIMEOUT_ABORT");
                     }
                     lastError = err.message;
@@ -1321,6 +1331,7 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
                     try {
                         data = await fetchWithRetry(prompt, selectedModel, 15000);
                     } catch (primaryErr) {
+                        if (isGenerationCancelled || primaryErr.message === "GENERATION_CANCELLED") throw primaryErr;
                         const w = window.modelWaterfall || [];
                         const fallbackModel = w.find(m => m !== selectedModel) || selectedModel;
                         console.log(`Primary model busy (${primaryErr.message}). Failing over to: ${fallbackModel}...`);
@@ -1365,6 +1376,7 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
                         aiData = parsed;
                     }
                 } catch (err) {
+                    if (isGenerationCancelled || err.message === "GENERATION_CANCELLED" || err.name === "AbortError") throw err;
                     if (attempts >= maxAttempts) throw new Error("AI returned malformed deal format. Please click 'Generate Deal' again.");
                     console.log(`Parse error on attempt ${attempts}. Silently retrying fresh API payload...`, err);
                     await new Promise(r => setTimeout(r, 1200));
@@ -1390,12 +1402,6 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
                 aiData.reg_price = "NONE";
             } else if (aiData.reg_price && aiData.reg_price !== "NONE") {
                 // DATA-LEVEL PURGE: Strip all $ signs and replace decimals across single prices and ranges
-                aiData.reg_price = aiData.reg_price
-                    .replace(/\$/g, '')
-                    .replace(/\.(\d{2})/g, ' $1')
-                    .replace(/\s+/g, ' ')
-                    .trim();
-            } else if (aiData.reg_price && aiData.reg_price !== "NONE") {
                 aiData.reg_price = aiData.reg_price
                     .replace(/\$/g, '')
                     .replace(/\.(\d{2})/g, ' $1')
@@ -1446,7 +1452,7 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
             const fallbackEmojis = ["✨","🔥","📦","👇","🌿","☕","🧴","🛁","🌸","💧","🫧","🧺"];
             const finalEmojis = cleanEmojis.length >= 3 ? cleanEmojis : fallbackEmojis;
 
-            currentRawOutput += `=== PHASE 0: TARGET LOCK ===\n[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.53 | ${varietyAuditTag}]\n${rawText}\n\n`;
+            currentRawOutput += `=== PHASE 0: TARGET LOCK ===\n[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.54 | ${varietyAuditTag}]\n${rawText}\n\n`;
 
             const extractedURL = extractURL(rawText);
 
@@ -1666,7 +1672,7 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
             document.getElementById('out-dt').setAttribute('data-raw', finalDt);
             currentRawOutput += `=== DAILY THREAD COMMENT ===\n${finalDt}\n\n`;
 
-            let phase0Text = `[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.53 | ${varietyAuditTag}]\n${rawText}`;
+            let phase0Text = `[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.54 | ${varietyAuditTag}]\n${rawText}`;
             if (customLine) phase0Text += `\n[Custom Injection: ${customLine}]`;
             document.getElementById('out-phase0').innerText = phase0Text;
 
