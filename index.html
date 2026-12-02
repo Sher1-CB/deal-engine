@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The CB Command Center v10.3.56</title>
+    <title>The CB Command Center v10.3.57</title>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -115,7 +115,7 @@
             <p>Polymorphic Engine & Shift Manager</p>
         </div>
     </div>
-    <span class="version-tag" style="cursor:pointer;" onclick="checkServerForUpdates(true)" title="Click to check for updates">v10.3.56 🔄</span>
+    <span class="version-tag" style="cursor:pointer;" onclick="checkServerForUpdates(true)" title="Click to check for updates">v10.3.57 🔄</span>
 </div>
 
 <div class="main-grid">
@@ -979,7 +979,7 @@
             .replace(/[ \t]{2,}/g, ' ')
             .replace(/ +([.,!?])/g, '$1')
             // 15. Final Emoji-Aware Auto-Capitalizer + Measurement Abbreviation Guard
-            .replace(/(^\s*[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]*\s*|[.!?]\s+[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]*\s*)(?!__CB_URL_)(?!https?:\/\/)([a-z])/giu, (m, p1, p2) => p1 + p2.toUpperCase())
+            .replace(/(^\s*[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{FE0F}\s]*|[.!?]\s+[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{FE0F}\s]*)(?!__CB_URL_)(?!https?:\/\/)([a-z])/giu, (m, p1, p2) => p1 + p2.toUpperCase())
             .replace(/\b(cu|fl|sq)\.\s+([A-Z][a-z]*\.)/g, (m, u, s) => u + '. ' + s.toLowerCase())
             .trim();
         urlSlots.forEach((u, idx) => {
@@ -1240,7 +1240,7 @@ Return ONLY a valid JSON object. Do NOT use markdown. Escape all internal double
   "size": (String. TITLE-DEDUPLICATION MANDATE: If size or dimensions like '20oz' are ALREADY in title, write 'NONE'.),
   "math": (String. Extract per-item math, e.g., '$16.88 per jug')
 ),
-"b5_verification": (String. Extract specific shipping/pickup thresholds and memberships ONLY. If none, write "NONE"),
+"b5_verification": (String. Extract specific shipping/pickup thresholds, memberships, AND account-eligibility notes like 'May work on select accounts' or 'Targeted accounts'. If none, write "NONE"),
 "b8_verification": (String. If raw text explicitly mentions Subscribe & Save or S&S, write strictly 'YES'. If NOT in raw text, write 'NONE'!),
 "features_catchall": (String. EXTRA LINE VACUUM: Extract raw keywords/specs from extra lines ONLY. TITLE-DEDUPLICATION MANDATE (ABSOLUTE): Do NOT extract specs that are ALREADY in the title! RETAILER HEADER BAN: Ignore slogans like 'Point Drop on Amazon'. If none, write "NONE"),
 "post_variations": (Array of 3 strings. You are a polymorphic text engine. ZERO LINKS (NUCLEAR MANDATE): Post variations must be 100% text-only with ZERO links and ZERO URLs! Links belong ONLY in comments and the Daily Thread!
@@ -1270,6 +1270,7 @@ VARIANT & RESTRICTION MANDATE:
 • APPAREL SIZING & COLOR ENTROPY (COMBINED OR SEPARATED — ALL 3 VARIATIONS): If raw text contains both colors and sizes (e.g. 'several colors, XS - XXL' or '3 colors, X-Large Plus up to 4X-Large Plus'), you MUST include BOTH colors and the FULL sizing range in EVERY SINGLE VARIATION (1, 2, AND 3)! Never drop the size span in Variation 3! Freely combine them ('Available in 3 colors spanning X-Large Plus up to 4X-Large Plus.') or split them ('Featured in 3 colors. Sizing runs from X-Large Plus up to 4X-Large Plus.').
 MANDATORY SPECS, CAPACITY & SERVING SIZES (ABSOLUTE): If raw text contains extra specs, features, capacities, serving yields, or headcounts (e.g. 'Serves 10-14', 'feeds 8-10', 'makes 12 cups', 'with LED light, 5 coarseness levels', 'stainless steel'), you are STRICTLY FORBIDDEN from omitting them! You MUST weave a clean sentence stating these exact specs into EVERY single variation (with varied phrasing)! NEVER paraphrase away the numbers (if text says 'Serves 10-14', rotate naturally: 'Generously serves 10 to 14 guests.', 'Sized to easily feed 10-14 people.', or 'Perfect for serving 10 to 14.'). TITLE-FEATURE SEPARATION LAW (ABSOLUTE): You are STRICTLY FORBIDDEN from repeating any dimension, size, color count, ounce size, or pack quantity (e.g. '10 x 8.5 Inches', '20oz', '12 Pack') in your feature sentence if it already appears in cleaned_title! ZERO EXTRA BULLET CONDITIONAL: If no extra bullet points exist in raw text, do NOT repeat title specs—transition directly from price to lifestyle thought!
 FLUID SPEC POSITIONING (SHATTER THE MIDDLE TRAP): You are strictly forbidden from always trapping specs or colors in the dead-center middle! Rotate spec positions across variations: sometimes weave it into the price sentence, sometimes open with it, sometimes put it at the very end, and sometimes in the middle!
+ACCOUNT ELIGIBILITY MANDATE (CONDITIONAL ONLY): If raw text or b5_verification mentions account targeting (e.g. 'May work on SELECT accounts', 'select accounts'), you MUST state this clearly in EVERY post variation and the Daily Thread (rotate naturally: 'May work on select accounts.', 'Available for select accounts.', or 'Works on select accounts.').
 ROUTINE DELIVERY MANDATE (CONDITIONAL ONLY): If and ONLY IF b8 is 'YES', weave an auto-delivery mention into copy. AUTO-DELIVERY PHRASING ENTROPY (ABSOLUTE): You are strictly forbidden from using the word 'rates' and strictly forbidden from repeating the same auto-delivery sentence across variations! Rotate naturally: 'Drops even lower with auto-delivery.', 'Even less when scheduled for recurring deliveries.', 'Adjusts down even further with recurring shipments.', or 'Drops lower when choosing recurring shipments.'. ABSOLUTE NEGATIVE PROHIBITION: If b8 is 'NONE', you are STRICTLY FORBIDDEN from mentioning auto-delivery, routine deliveries, or recurring shipments!
 CONVERSATIONAL SIGN-OFF (ABSOLUTE): Conclude naturally with prospective excitement about how wonderful this will be to use once delivered. ZERO-TEMPLATE LAW (ABSOLUTE): You are strictly forbidden from reusing memorized sign-off examples! Tailor closing reaction 100% to the REAL-WORLD PRODUCT CATEGORY:
 • BATH, BODY & HAIRCARE: Talk strictly about warm showers, soft hair, or stocked bathroom cabinets. NEVER say shampoo looks cute on a vanity or is for road trips!
@@ -1293,7 +1294,7 @@ ORGANIC COMMENT FREEDOM & INVIOLABLE BANNED WORD SHIELD (ABSOLUTE):
 1. ZERO PRESET STARTERS: You are strictly forbidden from following any preset formula or menu of starting words! Do NOT repeat template openers like 'Such a...', 'Could definitely use...', 'Perfect for...', or 'Always nice to...'! Construct sentences organically based strictly on the unique product itself!
 2. ABSOLUTE ZERO-TOLERANCE BANNED WORD SHIELD: Comments must NEVER contain any commercial, transaction, or marketing words: Buy, Order, Purchase, Price, Cost, Rate, Rates, Deal, Sale, Discount, Free, Grab, Steal, Bargain, Checkout, Cart, Chime in, Sound off, Link in comments, Pinned comment. Keep human statements 100% authentic, helpful, and natural! ENGAGEMENT BAIT BAN: Never use 'let me know', 'tell me below', 'thoughts?', or 'comment below'. DELIMITER LOCK: Separate sentences with ' || ' and end human sentences with a period.),
 "daily_thread": (String. DAILY THREAD ORDER LOCK: Use this exact sentence order: ${selectedDtLayout} (ABSOLUTE: The link [TARGET_SLOT] MUST ALWAYS sit on its own completely separate line!). PRICE PAIRING: 'The [Title] on [Retailer] is [sale_price], dropping from [reg_price].' (If reg_price is 'NONE', just say '[sale_price]'). DAILY THREAD ANTI-PARROT LAW: You are STRICTLY FORBIDDEN from copying or paraphrasing opening or closing sentences from Variations 1, 2, or 3! Open with a natural conversational observation or gerund. NEVER start with 'I [verb]' or 'We [verb]'. RESTRICTION LOCK: State any variant restrictions, serving sizes, or limits conversationally using complete grammatical sentences with a subject (NEVER start a sentence with a bare verb fragment like 'Features...') and NEVER repeat dimensions or specs already in cleaned_title. ZERO POINTER PHRASES: Never use pointers before the link! DELIMITER LOCK: End every sentence with a period and separate with ' || '.),
-"emoji_pool": (Array of 10 literal Unicode emoji characters highly specific to the product. Do NOT use commercial/money emojis.),
+"emoji_pool": (Array of 10 literal Unicode emoji characters highly specific to the product. Do NOT use commercial, shopping-cart, tag, or money emojis like 🛒, 🛍️, 💰, 💵, 💲, 🏷️, 💳, or 🤑.),
 ${customLineInstruction}
 GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan every string you wrote. Replace 'purchase' with 'get', 'purchased' with 'got', 'purchasing' with 'getting', 'order' with 'get', 'ordered' with 'got', 'ordering' with 'getting', 'deal' with 'find', 'free' with 'complimentary', and 'grab' with 'get'. You are STRICTLY FORBIDDEN from using any of these banned words or their variations: Buy, Order, Ordered, Ordering, Purchase, Purchased, Purchasing, Shop, Shopping, Checkout, Cart, Basket, Price, Prices, Pricing, Priced, Cost, Costs, Costing, Budget, Spend, Spending, Payment, Payments, Fee, Fees, Charge, Charges, USD, Cents, Sale, Sales, Deal, Deals, Save, Saving, Savings, Discount, Discounts, Markdown, Markdowns, marked down, Clearance, Offer, Offers, Promo, Promos, Promotion, Promotions, %, Percentage off, Coupon, Coupons, Voucher, Vouchers, Claim, Redeem, Code, Codes, Free, F.R.E.E, Hurry, Hurry up, Act fast, Act now, Today only, Ending soon, Ends soon, Limited time, Limited drop, Limited offer, Flash sale, Doors close, Last chance, Sold out, Selling out, Going fast, Moving fast, Miss out, Missing out, Rare, Exclusive, Restock, Restocked, Restocking, In-stock, Out of stock, Gone, While supplies last, Run, Run alert, Grab it now, Don't wait, Like, Share, Tag, Tag a friend, Tag someone, Comment, Comment YES, Say YES, Type YES, React, Vote, Drop an emoji, Thoughts?, Agree?, Like if you agree, Share to win, Let me know below, Tell me below, Who needs this, Who else needs this, Anyone need this, Sound off, Sound off below, Chime in, Chime in below, Drop your take, Leave a comment, Comment below, Save for later, Bump, Following, Link, URL, Website, Pathway, Access, Click, Click here, Tap, Tap here, Check the bio, Bio, Redirect, Inbox me, DM me, Send a message, Check your notifications, Locate it via, Find it via, Check it out via, Available via, See it via, Access it via, Alert, Restock alert, Price drop, Price drops, Price cut, Price slash, Lowest price, Bargain, Steal, Doorbuster, Doorbusters, Blowout, Must see, BOGO, Liquidation, Overstock, Closeout, Closeouts, Unbeatable, Cheapest, Fraction of the cost, Pennies on the dollar, Black Friday, Cyber Monday, Link in comments, In the comments, First comment, 1st comment, Link in reply, Drop the link, Check the thread, Check comments, Check below, Pinned comment, Direct link, Grab yours, Where to get, Giveaway, Prize, Cash, Money, Affiliate, Commission, Sponsored, Glitch, System glitch, Price glitch, Pricing error, Price mistake, Loophole, You won't believe, Wait until you see, You'll never guess, What happens next, See why, Heart if, Love if, Wow if, Comment for link, Comment for details, Drop a comment for, DM for link, Follow for, Shocking, Mind-blowing, Secret, Hack, algorithm hack, growth hack, viral, Passive income, Be your own boss, Miracle, Cure, Guaranteed, Proven, 100% effective, elevate, transform, seamless, oasis, upgrade, must-have, ESSENTIAL, essentials, seriously, breeze, vessel, vessels, colorway, colorways, game changer, perfect addition. Also verify ZERO ALL CAPS shouting, ZERO stacked punctuation ('?!', '!?', '!!'), and AT MOST 1 exclamation mark ('!') per post or comment. ZERO BANNED WORDS MUST REACH THE OUTPUT!`;
         } else {
@@ -1308,7 +1309,7 @@ Return ONLY a valid JSON object. Do NOT use markdown. Escape all internal double
 "post_variations": (Array of 3 strings. PRICE BAN: You are STRICTLY FORBIDDEN from putting price in this string. Write a short, grounded 2-sentence Run Deal post anchored to the real product category for LLM topic matching (e.g. 'kitchen prep', 'home storage'). Sentence 1: Natural curiosity hook without clickbait withholding ('Wait until you see', 'You'll never guess', 'What happens next', 'See why'). Sentence 2: Start with 'Snag', 'Pick up', 'Score', or 'Secure'. CLICKBAIT FORMATTING CAP: ZERO ALL CAPS shouting (preserve only standard brand names, acronyms, sizing, or verbatim ADD [X] prefixes), ZERO stacked punctuation ('?!', '!?', '!!'), and AT MOST 1 exclamation mark ('!') per post (prefer periods). QUANTITY RULE: Say 'add [X] to your delivery'. CHARACTER LIMIT: Under 120 characters. DELIMITER LOCK: Separate sentences with ' || ' and end every sentence with a period or at most 1 exclamation mark.),
 "comments": (Array of 3 strings. Write casual comment. DATA LOCK: Include exact sale_price AND cleaned_title. Include '[TARGET_SLOT]' on its own line. Ask low-effort open-ended question in 2 comments. ZERO POINTER PHRASES: Never use 'locate it via' or 'check it out via'. ZERO reaction-voting or conditional bait ('Heart if', 'Love if', 'Wow if', 'Comment for link', 'Comment for details', 'Drop a comment for', 'DM for link', 'Follow for'). DELIMITER LOCK: Separate sentences with ' || ' and end with a period.),
 "daily_thread": (String. Weave sale_price, reg_price, cleaned_title, retailer_name, features_catchall, and '[TARGET_SLOT]' into single natural message. QUANTITY RULE: Say 'add [X] to your delivery'. DELIMITER LOCK: Separate sentences with ' || ' and end with a period.),
-"emoji_pool": (Array of 10 literal Unicode emoji characters highly specific to the product. Do NOT use commercial/money emojis.),
+"emoji_pool": (Array of 10 literal Unicode emoji characters highly specific to the product. Do NOT use commercial, shopping-cart, tag, or money emojis like 🛒, 🛍️, 💰, 💵, 💲, 🏷️, 💳, or 🤑.),
 ${customLineInstruction}
 GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan every string you wrote. Replace 'purchase' with 'get', 'purchased' with 'got', 'purchasing' with 'getting', 'order' with 'get', 'ordered' with 'got', 'ordering' with 'getting', 'deal' with 'find', 'free' with 'complimentary', and 'grab' with 'get'. STRICTLY FORBIDDEN: Buy, Order, Purchase, Shop, Checkout, Cart, Price, Cost, Sale, Deal, Save, Discount, Markdown, Clearance, Offer, Promo, Coupon, Voucher, Free, Hurry, Act fast, BOGO, Glitch, Heart if, Love if, Wow if, Comment for link, Comment for details, Drop a comment for, DM for link, Follow for, Wait until you see, You'll never guess, What happens next, See why, You won't believe, ALL CAPS shouting, stacked punctuation ('?!', '!?', '!!'), and >1 exclamation mark per post. ZERO BANNED WORDS MUST REACH THE OUTPUT!`;
         }
@@ -1449,11 +1450,12 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
 
             const emojiRegex = /[\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{1F1E6}-\u{1F1FF}\u{1F900}-\u{1F9FF}\u{1F018}-\u{1F270}\u{238C}\u{2B06}\u{2B05}\u{2B07}\u{2B1B}\u{2B1C}\u{2B50}\u{2B55}\u{231A}\u{231B}\u{2328}\u{23F0}\u{23F3}\u{23E9}-\u{23EC}\u{25FD}\u{25FE}\u{25AA}\u{25AB}\u{25B6}\u{25C0}\u{25FB}-\u{25FE}\u{200D}\u{FE0F}\u{2640}\u{2642}\u{1F4A8}]/gu;
             let rawEmojis = Array.isArray(aiData.emoji_pool) ? aiData.emoji_pool : [];
-            let cleanEmojis = rawEmojis.map(item => String(item).match(emojiRegex)).filter(Boolean).map(m => m[0]);
+            const bannedCommercialEmojis = new Set(["🛒", "🛍", "🛍️", "💰", "💵", "💲", "🏷", "🏷️", "💳", "🤑"]);
+            let cleanEmojis = rawEmojis.map(item => String(item).match(emojiRegex)).filter(Boolean).map(m => m[0]).filter(em => !bannedCommercialEmojis.has(em));
             const fallbackEmojis = ["✨","🔥","📦","👇","🌿","☕","🧴","🛁","🌸","💧","🫧","🧺"];
             const finalEmojis = cleanEmojis.length >= 3 ? cleanEmojis : fallbackEmojis;
 
-            currentRawOutput += `=== PHASE 0: TARGET LOCK ===\n[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.56 | ${varietyAuditTag}]\n${rawText}\n\n`;
+            currentRawOutput += `=== PHASE 0: TARGET LOCK ===\n[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.57 | ${varietyAuditTag}]\n${rawText}\n\n`;
 
             const extractedURL = extractURL(rawText);
 
@@ -1566,6 +1568,12 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
                             finalPost = `${finalPost} Sizing spans ${b2Size.replace(/\.$/, '')}.`;
                         }
                     }
+                }
+
+                // DETERMINISTIC ACCOUNT-ELIGIBILITY ENFORCER:
+                if (dealType === 'regular' && /\bselect\s+accounts?\b/i.test(rawText) && !/\bselect\s+accounts?\b/i.test(finalPost)) {
+                    let acctLine = ['May work on select accounts.', 'Available on select accounts.', 'Works on select accounts.'][i % 3];
+                    finalPost = `${finalPost} ${acctLine}`;
                 }
 
                 document.getElementById(`out-post${i+1}`).innerText = finalPost;
@@ -1681,11 +1689,19 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
             }
             let finalDt = scrubbedDt;
 
+            if (dealType === 'regular' && /\bselect\s+accounts?\b/i.test(rawText) && !/\bselect\s+accounts?\b/i.test(finalDt)) {
+                if (finalDt.trimEnd().endsWith(dtCloaked)) {
+                    finalDt = finalDt.replace(dtCloaked, `May work on select accounts.\n\n${dtCloaked}`);
+                } else {
+                    finalDt = `${finalDt}\n\nMay work on select accounts.`;
+                }
+            }
+
             document.getElementById('out-dt').innerText = finalDt;
             document.getElementById('out-dt').setAttribute('data-raw', finalDt);
             currentRawOutput += `=== DAILY THREAD COMMENT ===\n${finalDt}\n\n`;
 
-            let phase0Text = `[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.56 | ${varietyAuditTag}]\n${rawText}`;
+            let phase0Text = `[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.57 | ${varietyAuditTag}]\n${rawText}`;
             if (customLine) phase0Text += `\n[Custom Injection: ${customLine}]`;
             document.getElementById('out-phase0').innerText = phase0Text;
 
