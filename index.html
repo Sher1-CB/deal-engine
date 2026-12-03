@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The CB Command Center v10.3.60</title>
+    <title>The CB Command Center v10.3.61</title>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -115,7 +115,7 @@
             <p>Polymorphic Engine & Shift Manager</p>
         </div>
     </div>
-    <span class="version-tag" style="cursor:pointer;" onclick="checkServerForUpdates(true)" title="Click to check for updates">v10.3.60 🔄</span>
+    <span class="version-tag" style="cursor:pointer;" onclick="checkServerForUpdates(true)" title="Click to check for updates">v10.3.61 🔄</span>
 </div>
 
 <div class="main-grid">
@@ -915,6 +915,7 @@
             // Comment Opener De-Cloner: Purge repetitive comment templates
             .replace(/(^|\n+|(?<=[.!?])\s+)([\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{FE0F}\s]*)\bSuch\s+(an?\s+)/giu, '$1$2$3')
             .replace(/\bCould\s+definitely\s+use\s+this\s+(for|during|to)\b/gi, 'Super helpful $1')
+            .replace(/(^|\n+|(?<=[.!?])\s+)([\u{1F300}-\u{1F9FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{FE0F}\s]*)\bCould\s+definitely\s+use\s+(?!this\s+(?:for|during|to)\b)/giu, '$1$2Great to have ')
             .replace(/\bAlways\s+(nice|great|wonderful)\s+(to\s+keep|to\s+have|having)\b/gi, 'Love having')
             // Restriction Stutter Shield
             .replace(/\b(applies|works|featured|valid)\s+(specifically\s+|strictly\s+|exclusively\s+)?(to|on)\s+the\s+works\s+on\s+/gi, '$1 $2$3 ')
@@ -1160,7 +1161,7 @@
             "Layout B (LINK AT END): Line 1 Conversational Lifestyle Hook || Line 2 Price sentence || Line 3 Stated specs or limits (if present) || Line 4 Closing prospective thought || Line 5 [TARGET_SLOT].",
             "Layout C: Line 1 Conversational Lifestyle Hook || Line 2 [TARGET_SLOT] || Line 3 Price sentence || Line 4 Stated specs or limits at the very end (if present).",
             "Layout D: Line 1 Conversational Lifestyle Hook || Line 2 Stated specs or limits (ONLY if extra specs exist! If none, omit this line!) || Line 3 Price sentence || Line 4 [TARGET_SLOT].",
-            "Layout E (LINK AT END): Line 1 Conversational Lifestyle Hook || Line 2 Price sentence || Line 3 Closing prospective thought || Line 4 [TARGET_SLOT]."
+            "Layout E (LINK AT END): Line 1 Conversational Lifestyle Hook || Line 2 Stated specs, sizes, or limits (if present) || Line 3 Price sentence || Line 4 Closing prospective thought || Line 5 [TARGET_SLOT]."
         ];
         const selectedDtLayout = dtLayoutOptions[Math.floor(Math.random() * dtLayoutOptions.length)];
 
@@ -1214,7 +1215,7 @@
         const openerPool = [
             "Hook First (No price on line 1): Start with a vivid everyday lifestyle observation, morning/evening routine, or problem-solver on Line 1. Place the price on Line 2: 'The [Title] on [Retailer] is [sale_price], was [reg_price].'",
             "Discovery Share: Open with an organic find discovery: 'Just spotted the [Title] on [Retailer] for [sale_price], previously [reg_price].'",
-            "Retailer Direct: Open with retailer context: '[Retailer] has the [Title] down to [sale_price], down from [reg_price].'",
+            "Retailer Direct: Open with retailer context: '[Retailer] has the [Title] down to [sale_price], previously [reg_price].'",
             "Product First: Open with the item directly: 'The [Title] on [Retailer] is available for [sale_price], previously [reg_price].'",
             "Value/Drop Opener: Open with the price drop: 'Down to [sale_price] on [Retailer] (was [reg_price]), the [Title] is a wonderful find...'",
             "Curator Anticipation First: Open with prospective excitement on Line 1, then price on Line 2: '[Retailer] has the [Title] for [sale_price], down from [reg_price].'",
@@ -1457,7 +1458,7 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
             const fallbackEmojis = ["✨","🔥","📦","👇","🌿","☕","🧴","🛁","🌸","💧","🫧","🧺"];
             const finalEmojis = cleanEmojis.length >= 3 ? cleanEmojis : fallbackEmojis;
 
-            currentRawOutput += `=== PHASE 0: TARGET LOCK ===\n[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.60 | ${varietyAuditTag}]\n${rawText}\n\n`;
+            currentRawOutput += `=== PHASE 0: TARGET LOCK ===\n[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.61 | ${varietyAuditTag}]\n${rawText}\n\n`;
 
             const extractedURL = extractURL(rawText);
 
@@ -1561,14 +1562,17 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
                     }
                 }
 
-                // DETERMINISTIC APPAREL / SIZE-RANGE ENFORCER:
+                // DETERMINISTIC APPAREL / SIZE-RANGE ENFORCER (Checks both b2.size and size-like b2.variant, including S/M/L):
                 if (dealType === 'regular' && aiData.b2_verification && typeof aiData.b2_verification === 'object') {
-                    let b2Size = String(aiData.b2_verification.size || "").trim();
-                    if (b2Size && b2Size.toUpperCase() !== "NONE" && !cleanTitle.toLowerCase().includes(b2Size.toLowerCase())) {
-                        let sizeTokens = b2Size.toLowerCase().split(/[\s,\-–—]+/).filter(t => t.length >= 2 && !['up', 'to', 'in', 'or', 'and', 'sizes', 'size', 'through', 'from', 'plus'].includes(t));
-                        let hasSizeInPost = sizeTokens.length > 0 && sizeTokens.every(t => finalPost.toLowerCase().includes(t));
-                        if (!hasSizeInPost && /\b(xs|xl|xxl|large|medium|small|toddler|youth|kids|plus|shoe|size|\d+x)\b/i.test(b2Size)) {
-                            finalPost = `${finalPost} Sizing spans ${b2Size.replace(/\.$/, '')}.`;
+                    let rawSizeCand = String(aiData.b2_verification.size || "").trim();
+                    let rawVarCand = String(aiData.b2_verification.variant || "").trim();
+                    let sizeDetectRegex = /\b(xs|xxl|xxxl|2xl|3xl|4xl|xl|large|medium|small|toddler|youth|kids|plus|shoe|sizes?|\d+x)\b|\b[SMLX]{1,3}\s*[-–—]\s*[SMLX]{1,4}\b/i;
+                    let b2Size = (rawSizeCand && rawSizeCand.toUpperCase() !== "NONE") ? rawSizeCand : (rawVarCand && rawVarCand.toUpperCase() !== "NONE" && sizeDetectRegex.test(rawVarCand) ? rawVarCand : "");
+                    if (b2Size && !cleanTitle.toLowerCase().includes(b2Size.toLowerCase()) && sizeDetectRegex.test(b2Size)) {
+                        let sizeTokens = b2Size.toLowerCase().split(/[\s,\-–—]+/).filter(t => t.length >= 1 && !['up', 'to', 'in', 'or', 'and', 'sizes', 'size', 'through', 'from', 'plus'].includes(t));
+                        let hasSizeInPost = sizeTokens.length > 0 && sizeTokens.every(t => new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(finalPost));
+                        if (!hasSizeInPost) {
+                            finalPost = `${finalPost} Sizing spans ${b2Size.replace(/^(sizes?\s+)/i, '').replace(/\.$/, '')}.`;
                         }
                     }
                 }
@@ -1704,15 +1708,19 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
             let finalDt = scrubbedDt;
 
             if (dealType === 'regular' && aiData.b2_verification && typeof aiData.b2_verification === 'object') {
-                let b2Size = String(aiData.b2_verification.size || "").trim();
-                if (b2Size && b2Size.toUpperCase() !== "NONE" && !cleanTitle.toLowerCase().includes(b2Size.toLowerCase())) {
-                    let sizeTokens = b2Size.toLowerCase().split(/[\s,\-–—]+/).filter(t => t.length >= 2 && !['up', 'to', 'in', 'or', 'and', 'sizes', 'size', 'through', 'from', 'plus'].includes(t));
-                    let hasSizeInDt = sizeTokens.length > 0 && sizeTokens.every(t => finalDt.toLowerCase().includes(t));
-                    if (!hasSizeInDt && /\b(xs|xl|xxl|large|medium|small|toddler|youth|kids|plus|shoe|size|\d+x)\b/i.test(b2Size)) {
+                let rawSizeCand = String(aiData.b2_verification.size || "").trim();
+                let rawVarCand = String(aiData.b2_verification.variant || "").trim();
+                let sizeDetectRegex = /\b(xs|xxl|xxxl|2xl|3xl|4xl|xl|large|medium|small|toddler|youth|kids|plus|shoe|sizes?|\d+x)\b|\b[SMLX]{1,3}\s*[-–—]\s*[SMLX]{1,4}\b/i;
+                let b2Size = (rawSizeCand && rawSizeCand.toUpperCase() !== "NONE") ? rawSizeCand : (rawVarCand && rawVarCand.toUpperCase() !== "NONE" && sizeDetectRegex.test(rawVarCand) ? rawVarCand : "");
+                if (b2Size && !cleanTitle.toLowerCase().includes(b2Size.toLowerCase()) && sizeDetectRegex.test(b2Size)) {
+                    let sizeTokens = b2Size.toLowerCase().split(/[\s,\-–—]+/).filter(t => t.length >= 1 && !['up', 'to', 'in', 'or', 'and', 'sizes', 'size', 'through', 'from', 'plus'].includes(t));
+                    let hasSizeInDt = sizeTokens.length > 0 && sizeTokens.every(t => new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(finalDt));
+                    if (!hasSizeInDt) {
+                        let cleanSpan = b2Size.replace(/^(sizes?\s+)/i, '').replace(/\.$/, '');
                         if (finalDt.trimEnd().endsWith(dtCloaked)) {
-                            finalDt = finalDt.replace(dtCloaked, `Sizing spans ${b2Size.replace(/\.$/, '')}.\n\n${dtCloaked}`);
+                            finalDt = finalDt.replace(dtCloaked, `Sizing spans ${cleanSpan}.\n\n${dtCloaked}`);
                         } else {
-                            finalDt = `${finalDt}\n\nSizing spans ${b2Size.replace(/\.$/, '')}.`;
+                            finalDt = `${finalDt}\n\nSizing spans ${cleanSpan}.`;
                         }
                     }
                 }
@@ -1743,7 +1751,7 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
             document.getElementById('out-dt').setAttribute('data-raw', finalDt);
             currentRawOutput += `=== DAILY THREAD COMMENT ===\n${finalDt}\n\n`;
 
-            let phase0Text = `[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.60 | ${varietyAuditTag}]\n${rawText}`;
+            let phase0Text = `[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.61 | ${varietyAuditTag}]\n${rawText}`;
             if (customLine) phase0Text += `\n[Custom Injection: ${customLine}]`;
             document.getElementById('out-phase0').innerText = phase0Text;
 
