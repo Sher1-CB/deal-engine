@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The CB Command Center v10.3.66</title>
+    <title>The CB Command Center v10.3.67</title>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
@@ -115,7 +115,7 @@
             <p>Polymorphic Engine & Shift Manager</p>
         </div>
     </div>
-    <span class="version-tag" style="cursor:pointer;" onclick="checkServerForUpdates(true)" title="Click to check for updates">v10.3.66 🔄</span>
+    <span class="version-tag" style="cursor:pointer;" onclick="checkServerForUpdates(true)" title="Click to check for updates">v10.3.67 🔄</span>
 </div>
 
 <div class="main-grid">
@@ -1466,7 +1466,7 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
             const fallbackEmojis = ["✨","🔥","📦","👇","🌿","☕","🧴","🛁","🌸","💧","🫧","🧺"];
             const finalEmojis = cleanEmojis.length >= 3 ? cleanEmojis : fallbackEmojis;
 
-            currentRawOutput += `=== PHASE 0: TARGET LOCK ===\n[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.66 | ${varietyAuditTag}]\n${rawText}\n\n`;
+            currentRawOutput += `=== PHASE 0: TARGET LOCK ===\n[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.67 | ${varietyAuditTag}]\n${rawText}\n\n`;
 
             const extractedURL = extractURL(rawText);
 
@@ -1648,14 +1648,31 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
                     commentLines[1] = temp;
                 }
 
+                commentLines = commentLines.map(line => {
+                    let trimmed = line.trim();
+                    if (!trimmed || trimmed.includes('http')) return trimmed;
+                    if (!/[.!?]$/.test(trimmed)) return trimmed + '.';
+                    return trimmed;
+                });
+
                 let emojifiedComment = applyEmojiDensity(commentLines, 0, 2, finalEmojis);
                 
-                // COMMENT LINK ISOLATION & GEOMETRY SHIELD:
-                // Ensure the URL is ALWAYS buffered onto its own line, never glued to text!
+                // POLYMORPHIC COMMENT GEOMETRY ENGINE (Separated / 1+2 / 2+3 / Single Paragraph):
                 let rawFinalComment = "";
-                if (Math.random() < 0.30 && emojifiedComment.length >= 3) {
-                    // 3-part comment: Statement + Link on line 2 + Question on line 3
-                    rawFinalComment = emojifiedComment[0] + '\n\n' + emojifiedComment[1] + '\n\n' + emojifiedComment.slice(2).join(' ');
+                let comGap = Math.random() > 0.35 ? '\n\n' : '\n';
+                if (emojifiedComment.length >= 3) {
+                    let comRoll = Math.random();
+                    if (comRoll < 0.25) {
+                        rawFinalComment = joinWithSpaceChaos(emojifiedComment, 1, 2);
+                    } else if (comRoll < 0.50) {
+                        rawFinalComment = emojifiedComment[0] + ' ' + emojifiedComment[1] + comGap + emojifiedComment.slice(2).join(' ');
+                    } else if (comRoll < 0.75) {
+                        rawFinalComment = emojifiedComment[0] + comGap + emojifiedComment.slice(1).join(' ');
+                    } else {
+                        rawFinalComment = emojifiedComment.join(' ');
+                    }
+                } else if (emojifiedComment.length === 2) {
+                    rawFinalComment = Math.random() < 0.60 ? joinWithSpaceChaos(emojifiedComment, 1, 2) : emojifiedComment.join(' ');
                 } else {
                     rawFinalComment = joinWithSpaceChaos(emojifiedComment, 1, 2);
                 }
@@ -1759,7 +1776,7 @@ GLOBAL SHIELD & PRE-FLIGHT SELF-AUDIT (ABSOLUTE): Before closing the JSON, scan 
             document.getElementById('out-dt').setAttribute('data-raw', finalDt);
             currentRawOutput += `=== DAILY THREAD COMMENT ===\n${finalDt}\n\n`;
 
-            let phase0Text = `[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.66 | ${varietyAuditTag}]\n${rawText}`;
+            let phase0Text = `[DEAL: ${document.getElementById('dealNumber').value} | POSTER: ${posterName} | VER: v10.3.67 | ${varietyAuditTag}]\n${rawText}`;
             if (customLine) phase0Text += `\n[Custom Injection: ${customLine}]`;
             document.getElementById('out-phase0').innerText = phase0Text;
 
